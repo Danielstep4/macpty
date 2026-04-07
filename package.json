@@ -1,0 +1,27 @@
+{
+  "name": "macpty",
+  "version": "0.1.0",
+  "description": "Minimal macOS-only PTY for Node.js, built in Zig",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build:zig": "zig build -Doptimize=ReleaseSafe -Dnode-include=\"${npm_node_execpath%/bin/node}/include/node\"",
+    "build:ts": "tsc -p tsconfig.json",
+    "build": "npm run build:zig && npm run build:ts",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test basic.test.js"
+  },
+  "os": ["darwin"],
+  "cpu": ["arm64", "x64"],
+  "files": [
+    "dist",
+    "zig-out"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
